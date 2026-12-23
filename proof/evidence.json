@@ -1,0 +1,48 @@
+{
+  "query": "\"Mistral R7 crate clearance\"",
+  "evidence": {
+    "install": {
+      "objectId": "sha256-2fd9af6b64a72d9f2309e02978aa6b608a02fafaa8474e2bc31db31dae0961d8",
+      "lines": "lines 1-9"
+    },
+    "brief": {
+      "objectId": "sha256-7c0206c7bc8095dc1ff4223df804be4cd9e33d79ba3f49cfc3e7c47fea3c81cb",
+      "lines": "lines 1-11"
+    },
+    "change": {
+      "objectId": "sha256-96fcd4dc451b2fb402394918c0e51d6a2c4449835b6375ff56ca3a947aea1071",
+      "lines": "lines 1-8"
+    },
+    "strike": {
+      "objectId": "sha256-f70aa93ff4621446a083e0672fc3b49739be0ea76b9fcbb54ececd045405a688",
+      "lines": "lines 1-15"
+    }
+  },
+  "result": {
+    "width": 940,
+    "decision": "HOLD",
+    "install": {
+      "status": "FIT",
+      "path": [
+        "I1",
+        "I2"
+      ],
+      "survey": [],
+      "marginMm": 150
+    },
+    "strike": {
+      "status": "HOLD",
+      "path": [
+        "S3",
+        "S4"
+      ],
+      "survey": [
+        {
+          "id": "S3",
+          "minimumMm": 940
+        }
+      ],
+      "marginMm": null
+    }
+  }
+}

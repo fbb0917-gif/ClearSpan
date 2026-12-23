@@ -1,0 +1,135 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "990ea3413f739bd09f011166ed113397ea0df88c22ced62a93be03efc3e00590",
+    "stateRoot": "sha256-b5d546fe11962ccb645f59131a10641717152e3f96e889a08794f2bf1906916e"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_a1226d89ba1740838383f141",
+    "createdAt": "2026-12-23T07:51:36.596Z",
+    "imageId": "files",
+    "byteSha256": "990ea3413f739bd09f011166ed113397ea0df88c22ced62a93be03efc3e00590",
+    "stateRoot": "sha256-b5d546fe11962ccb645f59131a10641717152e3f96e889a08794f2bf1906916e",
+    "query": "\"Mistral R7 crate clearance\"",
+    "match": "all",
+    "hitCount": 4,
+    "durationMs": 17,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-b5d546fe11962ccb645f59131a10641717152e3f96e889a08794f2bf1906916e",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "mistral r7 crate clearance",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-4d22c665aa978a075b2f93101cb807a22205869855a58b85d84a33ef7226b37a",
+      "hits": [
+        {
+          "objectId": "sha256-2fd9af6b64a72d9f2309e02978aa6b608a02fafaa8474e2bc31db31dae0961d8",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-7c0206c7bc8095dc1ff4223df804be4cd9e33d79ba3f49cfc3e7c47fea3c81cb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-96fcd4dc451b2fb402394918c0e51d6a2c4449835b6375ff56ca3a947aea1071",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-f70aa93ff4621446a083e0672fc3b49739be0ea76b9fcbb54ececd045405a688",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-bcd5ee3e1eee2f12d0f58ba99bec29c39f57a31f276471810471eafc277ee26f"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-b5d546fe11962ccb645f59131a10641717152e3f96e889a08794f2bf1906916e",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-4d22c665aa978a075b2f93101cb807a22205869855a58b85d84a33ef7226b37a",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-2fd9af6b64a72d9f2309e02978aa6b608a02fafaa8474e2bc31db31dae0961d8",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-7c0206c7bc8095dc1ff4223df804be4cd9e33d79ba3f49cfc3e7c47fea3c81cb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-96fcd4dc451b2fb402394918c0e51d6a2c4449835b6375ff56ca3a947aea1071",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-f70aa93ff4621446a083e0672fc3b49739be0ea76b9fcbb54ececd045405a688",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-68772486ffad88082550eed59a9ff4c0b8ee9a932506b698b3bf6f133d50a4fe"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-2fd9af6b64a72d9f2309e02978aa6b608a02fafaa8474e2bc31db31dae0961d8",
+        "start": 0,
+        "end": 305
+      },
+      {
+        "objectId": "sha256-7c0206c7bc8095dc1ff4223df804be4cd9e33d79ba3f49cfc3e7c47fea3c81cb",
+        "start": 0,
+        "end": 822
+      },
+      {
+        "objectId": "sha256-96fcd4dc451b2fb402394918c0e51d6a2c4449835b6375ff56ca3a947aea1071",
+        "start": 0,
+        "end": 347
+      },
+      {
+        "objectId": "sha256-f70aa93ff4621446a083e0672fc3b49739be0ea76b9fcbb54ececd045405a688",
+        "start": 0,
+        "end": 552
+      }
+    ]
+  }
+}
