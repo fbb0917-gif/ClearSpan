@@ -1,0 +1,21 @@
+{
+  "name": "clearspan-knolo-example",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "verify": "node pack.mjs verify",
+    "replay": "node pack.mjs replay",
+    "build": "node pack.mjs build"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}
