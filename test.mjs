@@ -75,7 +75,26 @@ test('stale, truncated, duplicated or contradictory records stop inference', () 
 test('no implicit unit conversions, numeric prefixes or rounded widths', () => {
   for (const bad of [0, -1, NaN, '03', '', null, '935mm', 935.1, '10e2', 2 ** 53]) {
     assert.throws(() => evaluate(bad), /positive whole/)
+    assert.throws(() => survey(plan, 'S3', bad), /positive whole/)
   }
+})
+
+test('an array or object cannot supply a width or settle an outstanding survey', () => {
+  const wrapped = { toString() { throw new Error('Unexpected coercion') } }
+  for (const bad of [[939], [940], [['940']], new Uint16Array([940]), Object(940), 940n, wrapped]) {
+    assert.throws(() => evaluate(bad), /positive whole/)
+    assert.throws(() => survey(plan, 'S3', bad), /positive whole/)
+  }
+  assert.equal(evaluate(940).decision, 'HOLD')
+})
+
+test('decimal strings and numeric readings agree at the one-millimetre boundary', () => {
+  for (const [mm, expected] of [[939, 'BLOCKED'], [940, 'FIT']]) {
+    const fromText = assess(survey(plan, 'S3', String(mm)), '940')
+    assert.equal(fromText.decision, expected)
+    assert.deepEqual(fromText, assess(survey(plan, 'S3', mm), 940))
+  }
+  assert.equal(evaluate('940').decision, 'HOLD')
 })
 
 // Independent oracle. Enumerate all simple paths in two extreme completions.

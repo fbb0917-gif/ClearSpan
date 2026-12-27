@@ -7,9 +7,10 @@ function requireField(condition, message) {
 }
 
 export function millimetres(value) {
-  requireField(/^[1-9]\d*$/.test(String(value)) && Number.isSafeInteger(Number(value)),
+  const mm = typeof value === 'string' && /^[1-9]\d*$/.test(value) ? Number(value) : value
+  requireField(Number.isSafeInteger(mm) && mm > 0,
     'Width must be a positive whole number in millimetres')
-  return Number(value)
+  return mm
 }
 
 function rows(cards, card, columns) {

@@ -61,6 +61,18 @@ stateRoot  sha256-b5d546fe11962ccb645f59131a10641717152e3f96e889a08794f2bf190691
 
 Import `parse`, `assess` and `survey` from [decision.mjs](decision.mjs). Adapt the tables and the [leg manifest](cards/brief.md) together. Keep phase directions separate. Reissue changed source material with a fresh pin and receipt.
 
+Pass one width per reading, either a positive safe integer or its decimal string without leading zeros. An array such as `[940]` throws an error. A hypothetical survey returns a new plan and leaves the original measurement open.
+
+```js
+import { loadCards } from './route.mjs'
+import { assess, parse, survey } from './decision.mjs'
+
+const plan = parse(loadCards())
+assess(survey(plan, 'S3', 939), 940).decision   // BLOCKED
+assess(survey(plan, 'S3', '940'), 940).decision // FIT
+assess(plan, 940).decision                      // HOLD
+```
+
 A receipt checks query integrity. The solver makes the decision separately. This synthetic width-only exercise omits turning, height, weight and operational constraints. It cannot authorize a move.
 
 Built with OpenAI Codex for [Knolo Challenge #294, Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294). Original code, fictional data and the pack are provided under [Apache-2.0](LICENSE). The workflow follows the upstream [mount](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/pack-share-mount.md) and [receipt](https://github.com/HiveForensics-AI/knolo-core/blob/main/docs/guides/receipt-bundle.md) guides.
